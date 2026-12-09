@@ -168,13 +168,18 @@ updateClock();
 setInterval(updateClock,10000);
 
 function reveal() {
+  vibratePhone();
   document.getElementById("notification").style.display = "none";
 
   setTimeout(() => {
     document.getElementById("result").style.display = "block";
   }, 1500);
 }
-</script>
+function vibratePhone() {
+  if ("vibrate" in navigator) {
+    navigator.vibrate([300, 150, 300, 150, 600]);
+  }
+} </script>
 
 </body>
 </html>

@@ -180,6 +180,6 @@ function vibratePhone() {
     navigator.vibrate([300, 150, 300, 150, 600]);
   }
 } </script>
-
-</body>
-</html>
+<button type="button" onclick="alert('Поддержка вибрации: ' + ('vibrate' in navigator)); navigator.vibrate(1000);">
+  ПРОВЕРИТЬ ВИБРАЦИЮ
+</button>

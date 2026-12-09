@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Системное уведомление</title>
+<style>
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  background:#15161b;
+  color:white;
+  font-family:Arial,sans-serif;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.screen {
+  width:100%;
+  max-width:420px;
+}
+
+.time {
+  font-size:55px;
+  font-weight:300;
+}
+
+.date {
+  color:#aaa;
+  margin:5px 0 35px;
+}
+
+.notification {
+  background:#292a31;
+  border-radius:22px;
+  padding:20px;
+  box-shadow:0 12px 35px #0008;
+  animation:appear .6s ease;
+}
+
+@keyframes appear {
+  from {opacity:0;transform:translateY(-20px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.header {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#bbb;
+  font-size:13px;
+}
+
+.icon {
+  background:#d92b35;
+  width:42px;
+  height:42px;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  font-size:24px;
+}
+
+h2 {
+  font-size:19px;
+  margin:18px 0 10px;
+}
+
+p {
+  color:#ccc;
+  line-height:1.5;
+}
+
+button {
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:13px;
+  background:#d92b35;
+  color:white;
+  font-size:15px;
+  font-weight:bold;
+  margin-top:15px;
+  cursor:pointer;
+}
+
+#result {
+  display:none;
+  text-align:center;
+  margin-top:30px;
+  animation:appear .7s;
+}
+
+#result h1 {
+  color:#50e69a;
+  font-size:34px;
+}
+
+.small {
+  color:#888;
+  font-size:12px;
+  text-align:center;
+  margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+<div class="screen">
+
+  <div class="time" id="clock">12:00</div>
+  <div class="date">Среда · Проверка уведомления</div>
+
+  <div class="notification" id="notification">
+
+    <div class="header">
+      <div class="icon">⚠</div>
+      СИСТЕМА БЕЗОПАСНОСТИ · СЕЙЧАС
+    </div>
+
+    <h2>Обнаружена подозрительная активность</h2>
+
+    <p>
+      В демонстрационной симуляции обнаружено
+      необычное событие. Нажмите, чтобы посмотреть
+      подробности.
+    </p>
+
+    <button onclick="reveal()">
+      ПОСМОТРЕТЬ
+    </button>
+
+  </div>
+
+  <div id="result">
+    <h1>😂 ПОПАЛСЯ!</h1>
+    <h2>ЭТО БЫЛ РОЗЫГРЫШ!</h2>
+    <p>Твой телефон полностью в безопасности.</p>
+    <p>Никаких настоящих проверок не проводилось.</p>
+
+    <button onclick="location.reload()">
+      ПОВТОРИТЬ
+    </button>
+  </div>
+
+  <div class="small">
+    ДЕМОНСТРАЦИЯ · НЕ СИСТЕМНОЕ УВЕДОМЛЕНИЕ
+  </div>
+
+</div>
+
+<script>
+function updateClock() {
+  const now = new Date();
+  document.getElementById("clock").textContent =
+    now.toLocaleTimeString("ru-RU", {
+      hour:"2-digit",
+      minute:"2-digit"
+    });
+}
+
+updateClock();
+setInterval(updateClock,10000);
+
+function reveal() {
+  document.getElementById("notification").style.display = "none";
+
+  setTimeout(() => {
+    document.getElementById("result").style.display = "block";
+  }, 1500);
+}
+</script>
+
+</body>
+</html>
